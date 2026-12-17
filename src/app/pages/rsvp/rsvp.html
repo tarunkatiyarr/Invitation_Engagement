@@ -1,0 +1,183 @@
+<section id="rsvp" class="bg-[#fffaf2] px-4 py-20 md:px-12 lg:px-24">
+    <div class="mx-auto max-w-3xl">
+
+        <!-- Heading -->
+        <div class="mb-12 text-center">
+
+            <p class="mb-3 text-xs tracking-[0.4em] text-[#a77b35]">
+                WE WOULD LOVE TO SEE YOU
+            </p>
+
+            <h2 class="font-serif text-4xl text-[#681c2b] md:text-5xl">
+                Kindly RSVP
+            </h2>
+
+            <p class="mt-4 text-sm text-[#806b62]">
+                Please let us know if you can join our celebration.
+            </p>
+
+        </div>
+
+        @if (!submitted) {
+
+        <form #rsvpForm="ngForm" (ngSubmit)="submitRsvp()"
+            class="space-y-6 rounded-2xl border border-[#d6b46a]/50 bg-white p-6 shadow-lg md:p-10">
+
+            <!-- Name -->
+            <div>
+
+                <label class="mb-2 block text-sm font-medium text-[#681c2b]">
+                    Your Full Name *
+                </label>
+
+                <input type="text" name="name" [(ngModel)]="guest.name" required minlength="2"
+                    placeholder="Enter your name"
+                    class="w-full rounded-lg border border-[#e5d8c8] px-4 py-3 outline-none focus:border-[#a77b35]" />
+
+            </div>
+
+            <!-- Phone -->
+            <div>
+
+                <label class="mb-2 block text-sm font-medium text-[#681c2b]">
+                    Mobile Number *
+                </label>
+
+                <input type="tel" name="phone" [(ngModel)]="guest.phone" required pattern="[0-9]{10}" maxlength="10"
+                    placeholder="10-digit mobile number"
+                    class="w-full rounded-lg border border-[#e5d8c8] px-4 py-3 outline-none focus:border-[#a77b35]" />
+
+            </div>
+
+            <!-- Attendance -->
+            <div>
+
+                <label class="mb-3 block text-sm font-medium text-[#681c2b]">
+                    Will you be joining us?
+                </label>
+
+                <div class="flex flex-wrap gap-6">
+
+                    <label class="flex items-center gap-2 text-sm text-[#6b5550]">
+
+                        <input type="radio" name="attendance" value="yes" [(ngModel)]="guest.attendance" required />
+
+                        Joyfully Accept
+
+                    </label>
+
+                    <label class="flex items-center gap-2 text-sm text-[#6b5550]">
+
+                        <input type="radio" name="attendance" value="no" [(ngModel)]="guest.attendance" />
+
+                        Regretfully Decline
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- Guest Count -->
+            @if (guest.attendance === 'yes') {
+
+            <div>
+
+                <label class="mb-2 block text-sm font-medium text-[#681c2b]">
+                    Number of Guests
+                </label>
+
+                <select name="guests" [(ngModel)]="guest.guests"
+                    class="w-full rounded-lg border border-[#e5d8c8] bg-white px-4 py-3 outline-none focus:border-[#a77b35]">
+
+                    @for (number of [1, 2, 3, 4, 5, 6]; track number) {
+                    <option [ngValue]="number">
+                        {{ number }}
+                    </option>
+                    }
+
+                </select>
+
+            </div>
+
+            }
+
+            <!-- Message -->
+            <div>
+
+                <label class="mb-2 block text-sm font-medium text-[#681c2b]">
+                    Message (Optional)
+                </label>
+
+                <textarea name="message" [(ngModel)]="guest.message" rows="3" maxlength="500"
+                    placeholder="Send your wishes..."
+                    class="w-full rounded-lg border border-[#e5d8c8] px-4 py-3 outline-none focus:border-[#a77b35]"></textarea>
+
+            </div>
+
+            <!-- Location information -->
+            <div class="rounded-lg border border-[#d6b46a]/50 bg-[#fffaf2] p-4">
+
+                <div class="flex items-start gap-3">
+
+                    <span class="text-2xl">📍</span>
+
+                    <div>
+
+                        <p class="text-sm font-semibold text-[#681c2b]">
+                            Location verification required
+                        </p>
+
+                        <p class="mt-2 text-xs leading-5 text-[#806b62]">
+                            Your IP address and GPS coordinates will be recorded
+                            for RSVP verification. Please allow location access
+                            when your browser asks for permission.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Error -->
+            @if (errorMessage) {
+
+            <div class="rounded-lg bg-red-50 p-4 text-sm text-red-600">
+                {{ errorMessage }}
+            </div>
+
+            }
+
+            <!-- Submit -->
+            <button type="submit" [disabled]="rsvpForm.invalid || loading"
+                class="w-full rounded-full bg-[#681c2b] px-8 py-4 font-medium text-white transition hover:bg-[#8b3042] disabled:cursor-not-allowed disabled:opacity-50">
+
+                {{ loading ? 'Verifying Location...' : 'Submit RSVP' }}
+
+            </button>
+
+        </form>
+
+        } @else {
+
+        <!-- Success -->
+        <div class="rounded-2xl border border-[#d6b46a]/50 bg-white p-10 text-center shadow-lg">
+
+            <div class="mb-5 text-5xl">💌</div>
+
+            <h3 class="font-serif text-3xl text-[#681c2b]">
+                Thank You!
+            </h3>
+
+            <p class="mt-4 text-[#806b62]">
+                Your response has been received successfully.
+                We look forward to celebrating together!
+            </p>
+
+        </div>
+
+        }
+
+    </div>
+</section>

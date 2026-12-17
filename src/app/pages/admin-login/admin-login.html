@@ -1,0 +1,73 @@
+
+<div class="min-h-screen flex items-center justify-center bg-[#3b101c] px-4 py-10">
+
+  <div class="w-full max-w-md rounded-2xl bg-[#fffaf2] p-8 shadow-2xl">
+
+    <div class="text-center mb-8">
+      <p class="text-[#b08a43] tracking-[5px] uppercase text-sm">
+        Wedding Administration
+      </p>
+
+      <h1 class="font-serif text-4xl text-[#681c2b] mt-3">
+        Tarun & Diksha
+      </h1>
+
+      <p class="text-gray-500 mt-2">
+        Admin Login
+      </p>
+    </div>
+
+    <form #loginForm="ngForm" (ngSubmit)="login()" class="space-y-5">
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          email
+          placeholder="Enter admin email"
+          class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#b08a43]"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Password
+        </label>
+
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          placeholder="Enter password"
+          class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#b08a43]"
+        />
+      </div>
+
+      @if (errorMessage) {
+        <p class="text-red-600 text-sm">{{ errorMessage }}</p>
+      }
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid || loading"
+        class="w-full rounded-lg bg-[#681c2b] py-3 font-semibold text-white transition hover:bg-[#3b101c] disabled:opacity-50">
+
+        {{ loading ? 'Signing in...' : 'Login to Dashboard' }}
+
+      </button>
+
+    </form>
+
+    <p class="mt-8 text-center text-xs text-gray-500">
+      Private Wedding Administration
+    </p>
+
+  </div>
+</div>

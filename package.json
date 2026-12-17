@@ -1,5 +1,5 @@
 {
-  "name": "my-portfolio",
+  "name": "frontend",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -17,13 +17,8 @@
     "@angular/forms": "^22.2.0",
     "@angular/platform-browser": "^22.2.0",
     "@angular/router": "^22.2.0",
-    "@fortawesome/angular-fontawesome": "^5.1.0",
-    "@fortawesome/fontawesome-svg-core": "^7.3.1",
-    "@fortawesome/free-brands-svg-icons": "^7.3.1",
-    "@fortawesome/free-regular-svg-icons": "^7.3.1",
-    "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@tailwindcss/postcss": "^4.3.5",
-    "postcss": "^8.5.32",
+    "postcss": "^8.5.35",
     "rxjs": "~7.8.0",
     "tailwindcss": "^4.3.5",
     "tslib": "^2.3.0"

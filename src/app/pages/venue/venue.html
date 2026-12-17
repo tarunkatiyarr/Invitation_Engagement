@@ -1,0 +1,50 @@
+
+<section id="venue" class="bg-[#3b101c] px-4 py-20 md:px-12 lg:px-24">
+
+  <div class="mx-auto max-w-5xl text-center">
+
+    <p class="mb-3 text-xs tracking-[0.4em] text-[#d6b46a]">
+      JOIN US AT
+    </p>
+
+    <h2 class="font-serif text-4xl text-[#fff1dc] md:text-5xl">
+      The Wedding Venue
+    </h2>
+
+    <div class="mx-auto my-7 h-px w-24 bg-[#d6b46a]"></div>
+
+    <div class="rounded-2xl border border-[#d6b46a]/40 bg-[#fffaf2] p-8 md:p-12">
+
+      <div class="mb-5 text-5xl">📍</div>
+
+      <h3 class="font-serif text-3xl text-[#681c2b]">
+        {{ venueName }}
+      </h3>
+
+      <p class="mt-4 text-[#806b62]">
+        {{ address }}
+      </p>
+
+      <p class="mt-2 text-sm text-[#a77b35]">
+        {{ city }}
+      </p>
+
+      <div class="mt-8">
+        <a
+          [href]="mapUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block rounded-full bg-[#681c2b] px-8 py-3 text-sm font-medium text-white transition hover:bg-[#8b3042]"
+        >
+          Get Directions →
+        </a>
+      </div>
+
+    </div>
+
+    <p class="mt-8 font-serif text-lg italic text-[#e8ca8b]">
+      Your presence will make our celebration even more special.
+    </p>
+
+  </div>
+</section>

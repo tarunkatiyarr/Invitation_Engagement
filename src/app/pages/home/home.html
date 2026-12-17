@@ -1,0 +1,116 @@
+
+<div class="min-h-screen bg-[#fffaf2]">
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center
+                  text-center px-5 py-16 overflow-hidden
+                  bg-gradient-to-br from-[#3b101c] via-[#681c2b] to-[#2b0c16]">
+
+    <!-- Admin Login Button -->
+    <a
+      routerLink="/admin/login"
+      class="absolute top-8 right-8 z-20 inline-flex items-center gap-2
+             rounded-full border border-[#d6b46a]/60
+             px-4 py-2 text-xs md:text-sm font-medium
+             text-[#f5dfb0] backdrop-blur-sm
+             transition-all duration-300
+             hover:bg-[#d6b46a] hover:text-[#3b101c]">
+
+      <i class="fa-solid fa-user-shield"></i>
+      Admin Login
+    </a>
+
+    <!-- Decorative borders -->
+    <div class="absolute inset-4 border border-[#d6b46a]/50
+                pointer-events-none"></div>
+
+    <div class="absolute inset-6 border border-[#d6b46a]/20
+                pointer-events-none"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-3xl mx-auto">
+
+      <p class="text-[#e6c985] tracking-[0.5em] text-sm mb-8">
+        || SHUBH VIVAH ||
+      </p>
+
+      <div class="text-6xl mb-5 text-[#d8b66d]">❀</div>
+
+      <p class="text-[#f5dfb0] tracking-[0.3em] uppercase text-xs mb-5">
+        Together with their families
+      </p>
+
+      <h1 class="text-5xl md:text-7xl text-[#f8e8c8]
+                 font-normal italic mb-5">
+        Tarun
+      </h1>
+
+      <div class="flex items-center justify-center gap-5 my-5">
+        <div class="h-px w-16 bg-[#d6b46a]"></div>
+        <span class="text-3xl text-[#d6b46a]">♥</span>
+        <div class="h-px w-16 bg-[#d6b46a]"></div>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl text-[#f8e8c8]
+                 font-normal italic mb-8">
+        Diksha
+      </h1>
+
+      <p class="text-[#e6c985] tracking-[0.3em] text-sm mb-4">
+        REQUEST THE PLEASURE OF YOUR COMPANY
+      </p>
+
+      <p class="text-[#fff1dc] text-xl md:text-2xl mt-8">
+        27 February 2027
+      </p>
+
+      <div class="w-20 h-px bg-[#d6b46a] mx-auto my-7"></div>
+
+      <p class="text-[#e9d2b5] italic text-lg">
+        Two souls, one beautiful journey.
+      </p>
+
+      <a href="#celebration"
+         class="inline-block mt-10 px-9 py-3
+                border border-[#d6b46a] text-[#f5dfb0]
+                tracking-widest text-xs uppercase
+                hover:bg-[#d6b46a] hover:text-[#3b101c]
+                transition-all duration-300">
+        Explore Invitation
+      </a>
+
+      <div class="text-3xl mt-12 text-[#d8b66d]">❀</div>
+
+    </div>
+  </section>
+
+  <!-- Invitation Section -->
+  <section id="celebration"
+           class="py-24 px-5 text-center bg-[#fffaf2]">
+
+    <p class="text-[#a47b39] tracking-[0.4em] text-xs mb-5">
+      A NEW BEGINNING
+    </p>
+
+    <h2 class="text-3xl md:text-4xl italic text-[#681c2b] mb-6">
+      Join Us in Our Celebration
+    </h2>
+
+    <p class="max-w-xl mx-auto text-[#765d50] leading-8">
+      With the blessings of our families, we invite you
+      to celebrate the beginning of our forever.
+      Your presence will make our special day even more memorable.
+    </p>
+
+    <p class="text-2xl text-[#a47b39] mt-10">
+      Tarun & Diksha
+    </p>
+
+    <app-countdown></app-countdown>
+    <app-events></app-events>
+    <app-venue></app-venue>
+    <app-rsvp></app-rsvp>
+
+  </section>
+</div>
+<router-outlet></router-outlet>

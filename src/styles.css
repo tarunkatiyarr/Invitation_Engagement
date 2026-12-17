@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+:root {
+  --royal-red: #681c2b;
+  --deep-maroon: #3b101c;
+  --antique-gold: #d6b46a;
+  --cream: #fffaf2;
+}
 
 * {
   box-sizing: border-box;
@@ -12,5 +17,11 @@ html {
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--deep-maroon);
+  font-family: 'Poppins', sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
 }
